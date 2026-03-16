@@ -1,0 +1,53 @@
+<!-- Hero Section -->
+<div class="bg-dark text-white py-5 text-center">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Welcome to ShopForHome 🏠</h1>
+    <p class="lead">Discover beautiful home décor, furniture, and lighting for every room.</p>
+    <a routerLink="/products" class="btn btn-warning btn-lg mt-3">Shop Now</a>
+  </div>
+</div>
+
+<!-- Categories -->
+<div class="container my-5">
+  <h2 class="text-center mb-4">Browse by Category</h2>
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-3" *ngFor="let cat of categories">
+      <div class="card text-center h-100 shadow-sm hover-card"
+        (click)="browseByCategory(cat.categoryId)" style="cursor:pointer">
+        <div class="card-body">
+          <h5 class="card-title">{{ cat.categoryName }}</h5>
+          <p class="text-muted">Explore {{ cat.categoryName }}</p>
+          <button class="btn btn-outline-dark btn-sm">View All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Featured Products -->
+<div class="bg-light py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Featured Products</h2>
+    <div class="row g-4">
+      <div class="col-md-4 col-sm-6" *ngFor="let p of featuredProducts">
+        <div class="card h-100 shadow-sm">
+          <img [src]="p.imageUrl || 'assets/images/placeholder.jpg'"
+            class="card-img-top" style="height:200px; object-fit:cover;"
+            [alt]="p.productName">
+          <div class="card-body">
+            <h6 class="card-title">{{ p.productName }}</h6>
+            <p class="text-muted mb-1">{{ p.category?.categoryName }}</p>
+            <strong class="text-dark">₹{{ p.price }}</strong>
+            <div class="mt-1">
+              <span class="badge bg-warning text-dark">⭐ {{ p.rating }}</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a [routerLink]="['/products', p.productId]"
+              class="btn btn-dark btn-sm w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

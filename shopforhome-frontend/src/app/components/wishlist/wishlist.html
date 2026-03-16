@@ -1,0 +1,31 @@
+<div class="container my-4">
+  <h3>❤️ My Wishlist</h3>
+  <div class="alert alert-success" *ngIf="message">{{ message }}</div>
+
+  <div *ngIf="wishlistItems.length === 0" class="text-center py-5">
+    <h5 class="text-muted">Your wishlist is empty.</h5>
+    <a routerLink="/products" class="btn btn-dark mt-2">Browse Products</a>
+  </div>
+
+  <div class="row g-3" *ngIf="wishlistItems.length > 0">
+    <div class="col-md-3" *ngFor="let item of wishlistItems">
+      <div class="card h-100 shadow-sm">
+        <img [src]="item.product?.imageUrl || 'assets/images/placeholder.jpg'"
+          class="card-img-top" style="height:180px;object-fit:cover;"
+          [alt]="item.product?.productName">
+        <div class="card-body">
+          <h6>{{ item.product?.productName }}</h6>
+          <strong>₹{{ item.product?.price }}</strong>
+        </div>
+        <div class="card-footer d-flex gap-2">
+          <button class="btn btn-dark btn-sm flex-fill" (click)="moveToCart(item)">
+            🛒 Add to Cart
+          </button>
+          <button class="btn btn-outline-danger btn-sm" (click)="remove(item.wishlistId)">
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

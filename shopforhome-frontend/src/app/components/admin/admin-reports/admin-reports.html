@@ -1,0 +1,59 @@
+<div class="container my-4">
+  <h3>Sales Reports</h3>
+
+  <div class="card p-4 mb-4 shadow-sm">
+    <div class="row g-2">
+      <div class="col-md-4">
+        <label class="form-label">From Date</label>
+        <input type="date" class="form-control" [(ngModel)]="form.fromDate" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">To Date</label>
+        <input type="date" class="form-control" [(ngModel)]="form.toDate" />
+      </div>
+      <div class="col-md-4 d-flex align-items-end">
+        <button class="btn btn-dark w-100" (click)="generate()">Generate Report</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="report">
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card text-center bg-dark text-white p-3">
+          <h6>Total Orders</h6>
+          <h3>{{ report.totalOrders }}</h3>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-center bg-secondary text-white p-3">
+          <h6>Total Revenue</h6>
+          <h3>₹{{ report.totalRevenue }}</h3>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-center bg-dark text-white p-3">
+          <h6>Total Discount Given</h6>
+          <h3>₹{{ report.totalDiscount }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <table class="table table-bordered table-hover">
+      <thead class="table-dark">
+        <tr><th>Order ID</th><th>Customer</th><th>Date</th>
+          <th>Amount</th><th>Discount</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of report.orders">
+          <td>#{{ o.orderId }}</td>
+          <td>{{ o.customerName }}</td>
+          <td>{{ o.orderDate | date }}</td>
+          <td>₹{{ o.totalAmount }}</td>
+          <td>₹{{ o.discountApplied }}</td>
+          <td>{{ o.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

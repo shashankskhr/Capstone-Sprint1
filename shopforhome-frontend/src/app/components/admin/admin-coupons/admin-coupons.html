@@ -1,0 +1,54 @@
+<div class="container my-4">
+  <h3>Discount Coupons</h3>
+  <div class="alert alert-success" *ngIf="message">{{ message }}</div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card p-4 mb-4 shadow-sm">
+        <h5>Create Coupon</h5>
+        <input class="form-control mb-2" placeholder="Coupon Code"
+          [(ngModel)]="form.couponCode" />
+        <input type="number" class="form-control mb-2"
+          placeholder="Discount %" [(ngModel)]="form.discountPercent" />
+        <input type="date" class="form-control mb-3" [(ngModel)]="form.expiryDate" />
+        <button class="btn btn-dark w-100" (click)="createCoupon()">Create</button>
+      </div>
+
+      <div class="card p-4 shadow-sm">
+        <h5>Assign Coupon to Users</h5>
+        <select class="form-select mb-2" [(ngModel)]="assignForm.couponId">
+          <option [value]="null">Select Coupon</option>
+          <option *ngFor="let c of coupons" [value]="c.couponId">
+            {{ c.couponCode }} ({{ c.discountPercent }}% off)
+          </option>
+        </select>
+        <div class="mb-2" *ngFor="let u of users">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox"
+              [value]="u.userId" (change)="toggleUser(u.userId, $event)" />
+            <label class="form-check-label">{{ u.fullName }} ({{ u.email }})</label>
+          </div>
+        </div>
+        <button class="btn btn-dark w-100 mt-2" (click)="assignCoupon()">Assign</button>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-3 shadow-sm">
+        <h5>All Coupons</h5>
+        <table class="table table-sm">
+          <thead class="table-dark">
+            <tr><th>Code</th><th>Discount</th><th>Expiry</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of coupons">
+              <td>{{ c.couponCode }}</td>
+              <td>{{ c.discountPercent }}%</td>
+              <td>{{ c.expiryDate | date }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

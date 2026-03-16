@@ -1,0 +1,38 @@
+<div class="container my-4">
+  <h3>My Orders</h3>
+
+  <div *ngIf="orders.length === 0" class="text-center py-5">
+    <h5 class="text-muted">No orders yet.</h5>
+    <a routerLink="/products" class="btn btn-dark">Start Shopping</a>
+  </div>
+
+  <div class="accordion" *ngFor="let order of orders; let i = index">
+    <div class="accordion-item mb-2">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button"
+          data-bs-toggle="collapse" [attr.data-bs-target]="'#order' + order.orderId">
+          Order #{{ order.orderId }} — ₹{{ order.totalAmount }}
+          <span class="badge bg-success ms-2">{{ order.status }}</span>
+          <small class="ms-auto text-muted">{{ order.orderDate | date }}</small>
+        </button>
+      </h2>
+      <div [id]="'order' + order.orderId" class="accordion-collapse collapse">
+        <div class="accordion-body">
+          <table class="table table-sm">
+            <thead><tr><th>Product</th><th>Qty</th><th>Price</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let item of order.orderItems">
+                <td>{{ item.product?.productName }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.unitPrice }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="text-end">
+            Discount Applied: ₹{{ order.discountApplied }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
